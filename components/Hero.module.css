@@ -1,0 +1,97 @@
+:root{
+  --kult-accent:#C84427;      /* brand orange */
+  --kult-accent-dark:#6B2B1E; /* warm deep shade */
+  --kult-neutral:#E1DFDB;
+  --kult-deep:#372825;
+}
+
+/* hero */
+.hero{
+  background: linear-gradient(90deg, rgba(55,40,37,1), rgba(31,20,18,0.92));
+  padding: 56px 20px;
+  color: var(--kult-neutral);
+}
+
+/* container */
+.container{
+  max-width:1400px;
+  margin:0 auto;
+  display:flex;
+  gap:32px;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+
+/* left column */
+.left{
+  flex:0 1 58%;
+  min-width:280px;
+}
+
+/* ---- New rounded multi-line badge ---- */
+.infoBadge{
+  display:inline-block;
+  background: linear-gradient(180deg, rgba(107,43,30,0.95), rgba(200,68,39,0.95));
+  color: rgba(255,236,228,0.98);
+  padding: 14px 22px;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.28), inset 0 2px 0 rgba(255,255,255,0.03);
+  max-width:780px;
+  margin-bottom:22px;
+  line-height:1.3;
+}
+
+/* each line inside the badge */
+.badgeLine{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+  color: #fff6f1; /* light on dark */
+}
+
+/* headline */
+.title{
+  font-size:56px;
+  font-weight:900;
+  color: var(--kult-accent);
+  margin:0 0 16px 0;
+  line-height:1.08;
+  max-width:850px;
+}
+
+/* right column */
+.right{
+  flex:0 1 40%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* orange-themed square box for logo */
+.logoBox{
+  background: linear-gradient(145deg, var(--kult-accent-dark), var(--kult-accent));
+  border-radius:22px;
+  padding:28px;
+  min-width:220px;
+  min-height:220px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:
+    0 28px 60px rgba(0,0,0,0.45),
+    inset 0 0 18px rgba(255,255,255,0.06);
+}
+
+/* responsive adjustments */
+@media (max-width:1100px){
+  .title{ font-size:46px; }
+  .infoBadge{ max-width:640px; padding:12px 18px; border-radius:22px; }
+  .logoBox{ min-width:200px; min-height:200px; padding:22px; }
+}
+
+@media (max-width:760px){
+  .container{ flex-direction:column; }
+  .title{ font-size:32px; }
+  .infoBadge{ width:100%; max-width:100%; font-size:15px; }
+  .logoBox{ min-width:180px; min-height:180px; padding:18px; margin-top:18px; }
+}

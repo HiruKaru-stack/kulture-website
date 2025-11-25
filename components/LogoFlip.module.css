@@ -1,0 +1,94 @@
+/* LogoFlip.module.css
+   Ensures front logo visible on front half and Sri Lanka map visible on back half.
+   Uses tiny translateZ offsets to prevent z-fighting and ensure faces read correctly.
+*/
+
+.wrapper{
+  display:inline-block;
+  line-height:0;
+  perspective:900px;
+  -webkit-perspective:900px;
+}
+
+.scene{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+
+.card{
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  will-change:transform;
+  animation: rotate360 6s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+/* full 360 rotation */
+@keyframes rotate360{
+  0%   { transform: rotateY(0deg); }
+  50%  { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* faces */
+.face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:10px;
+  overflow:hidden;
+  pointer-events:none;
+  background: transparent;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+/* front sits slightly forward so it stays visible on front half */
+.front{
+  /* increase tiny translateZ to avoid z-fighting in some browsers */
+  transform: rotateY(0deg) translateZ(1px);
+  -webkit-transform: rotateY(0deg) translateZ(1px);
+  z-index:2;
+}
+
+/* back is rotated and also offset so it reads correctly when visible */
+.back{
+  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg) translateZ(1px);
+  z-index:1;
+}
+
+/* image sizing */
+.faceImage{
+  max-width:90%;
+  max-height:90%;
+  object-fit:contain;
+  display:block;
+  width:auto;
+  height:auto;
+  image-rendering:-webkit-optimize-contrast;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .card{
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* small screens */
+@media (max-width:760px){
+  .face{ border-radius:8px; box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+  .faceImage{ max-width:86%; max-height:86%; }
+}

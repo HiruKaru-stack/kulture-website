@@ -1,0 +1,101 @@
+:root{
+  --kult-deep:#372825;
+  --kult-neutral:#E1DFDB;
+  --kult-accent:#C84427;
+}
+
+/* header shell */
+.header{
+  padding: 26px 20px 36px 20px;
+  background: transparent;
+}
+
+/* curved bar */
+.inner{
+  max-width:1300px;
+  margin:0 auto;
+  background: linear-gradient(180deg, rgba(55,40,37,0.95), rgba(31,20,18,0.9));
+  border-radius:28px;
+  padding:20px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:center; /* nav centered */
+  position:relative;
+  box-shadow: 0 12px 30px rgba(23,15,12,0.36), inset 0 2px 0 rgba(255,255,255,0.02);
+}
+
+/* rotating brand text top-left */
+.brandLink{
+  position:absolute;
+  left:28px;
+  top:34%; /* slightly lowered between top and center */
+  transform: translateY(-34%);
+  text-decoration:none;
+  z-index:40;
+}
+.rotatingText{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  font-weight:900;
+  font-size:26px;
+  color: var(--kult-accent);
+  letter-spacing:0.4px;
+  display:inline-block;
+  transform-style:preserve-3d;
+  animation: brandSpin 6s linear infinite;
+  will-change: transform;
+}
+
+/* Centered nav */
+.nav{
+  display:flex;
+  gap:44px;
+  align-items:center;
+  justify-content:center;
+}
+.link{
+  color: rgba(255,210,190,0.95);
+  text-decoration:none;
+  font-weight:700;
+  font-size:18px;
+  padding:10px 14px;
+  border-radius:12px;
+  transition: all 170ms ease;
+  position:relative;
+}
+.link:hover{
+  color:#fff;
+  transform: translateY(2px);
+}
+.link::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:6px;
+  width:0%;
+  height:3px;
+  background:var(--kult-accent);
+  border-radius:6px;
+  transition:width 150ms ease;
+}
+.link:hover::after{ width:60%; }
+
+/* Full 360° spin around Y axis.
+   Keep text readable by making it a smooth spin and respecting reduced-motion. */
+@keyframes brandSpin {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .rotatingText { animation: none; transform: none; }
+}
+
+/* responsive */
+@media (max-width:880px){
+  .inner{ padding:16px 18px; border-radius:18px; }
+  .rotatingText{ font-size:20px; left:16px; top:28%; }
+  .nav{ gap:18px; }
+  .link{ font-size:15px; padding:8px 10px; }
+}
